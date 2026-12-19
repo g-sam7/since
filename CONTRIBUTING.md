@@ -84,36 +84,14 @@ No floating dep ranges — pin all versions explicitly, especially @tanstack/\*
 - **Reviews**: When asked for a review, perform a fresh `fetch` and compare the current branch to `origin/main`, and use this file as a guide to provide feedback on code quality, adherence to conventions, and potential improvements. Focus on the overall architecture, component structure, and state management practices. If the code deviates from the conventions outlined here, suggest specific changes to align it with the project's standards. If operating as an agent, do not modify any files during a review. Report every finding, including minor or stylistic ones, as a suggested change, and apply fixes only when the user explicitly asks.
 - **Codemods**: If a prompt may require touching many files (for example, reorganizing imports or changing common conventions), prefer and suggest implementing as a repeatable codemod script.
 
-### Input Shortcuts
+### Skills
 
-- **Review shortcut**: If a user message is a branch name preceded by `!review` (i.e. `!review <branch-name>`, where the branch follows the Shortcut-generated `<user>/sc-<id>/<short-description>` convention, e.g. `samuelgraham2060/sc-31/feature-create-reusable-table-component`), interpret it as: "Code review this branch against `main` per the **Reviews** policy above." Do not ask for clarification — proceed directly with the review.
-  - **Identify the Shortcut story**: The story key is usually the prefix of the branch name. Take it from the branch name when present.
-  - **With the Shortcut MCP connector** (tools named `mcp__shortcut__*`, e.g. `stories-get-by-id`): fetch the story from `app.shortcut.com` and read its description and acceptance criteria before reviewing. In addition to the code-quality review, state explicitly whether the branch fulfills the story — which acceptance criteria are covered, which are missing or only partially addressed, and any work in the diff that falls outside the story's scope. Read the story before the diff so the review is framed by the intended behavior rather than reverse-engineered from the code.
-  - **Without the Shortcut MCP connector**: Perform the review from the code alone, and note in the review output that it would be better informed with visibility into the story, since fulfillment of acceptance criteria could not be checked. Include these brief setup steps so the user can add the connector.
+Repeatable agent workflows live as Claude Code skills in `.claude/skills/`:
 
-- **Story Requirements shortcut**: If a user message is a `app.shortcut.com` Shortcut URL preceded by `!story-requirements` (i.e. `!story-requirements https://app.shortcut.com/since/story/123/feature-create-dashboard-ui`), interpret it as: "Gather and resolve the requirements for this story with me, then implement it on a new branch." Do not ask for clarification about the shortcut itself — proceed directly with the steps below.
-  - **Without the Shortcut MCP connector**: stop and include the same brief setup steps listed under the **Review shortcut** above so the user can add the connector, since the story cannot be read without it.
-  - **Read the story**: Using the Shortcut MCP connector, read the story thoroughly and note the problem statement, the acceptance criteria, any linked tickets, and the story key.
-  - **Explore the code**: Explore all code areas referenced by or related to the ticket. Search broadly — look beyond what the ticket explicitly names for related usages, existing patterns, edge cases, or inconsistencies, including related feature flags, shared components, permissions, routes, and tests.
-  - **Present questions**: Report findings to the user as a numbered list of questions covering:
-    - Ambiguities or gaps in the acceptance criteria.
-    - Inconsistencies between the ticket requirements and the actual codebase.
-    - Scope concerns — areas affected by the change that the ticket doesn't address.
-    - Proposed approaches for non-obvious implementation decisions.
-  - **Q&A cycle**: Wait for the user to respond. If their answers raise new questions, ask them before proceeding. Continue this cycle until all ambiguities are resolved. Then ask: "Any other questions I should consider before starting implementation?" and wait for the user's explicit go-ahead before moving to implementation.
-  - **Implement**: Once given the go-ahead, implement on a new branch following the Shortcut-generated `<user>/sc-<id>/<short-description>` naming convention (use the `stories-get-branch-name` tool to get the exact name). Do not commit the changes — leave them for the user to review; they may request changes, and they will commit and push the code themselves.
-  - **Advice and pointers**:
-    - Thoroughness in the requirements phase is the priority. Extra time on requirements saves rework later; don't rush to implementation.
-    - When the user requests changes after reviewing the branch, keep them well-scoped so they can land as separate, atomic commits.
-    - Answer code questions without making changes. When the user asks "why was X done?", explain first, then wait for instructions before editing.
-    - Be concise in explanations without losing information.
-    - Linkify every file and line reference.
-  - **Forbidden actions**:
-    - Do not begin implementation until all requirements questions are resolved and the user gives the go-ahead.
-    - Do not modify code when the user asks a question about a change — explain first, wait for instructions.
-    - Do not commit code to a branch unless requested to do so.
-    - Do not push to protected branches, such as `main`, unless requested to do so.
-    - Do not make changes outside the agreed-upon scope without asking first.
+- **`/review-pr <branch-name>`** ([SKILL.md](.claude/skills/review-pr/SKILL.md)): reviews a branch against `main` using the **Reviews** policy above, and checks it against its Shortcut story.
+- **`/story-development <shortcut-story-url>`** ([SKILL.md](.claude/skills/story-development/SKILL.md)): works through a Shortcut story's requirements with the user, then implements it on a new branch.
+
+Agents that do not load Claude Code skills should read the linked `SKILL.md` and follow it when the user asks for that workflow.
 
 ## Agent Compatibility
 
