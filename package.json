@@ -95,10 +95,9 @@
       "better-auth>defu": "6.1.5",
       "drizzle-kit>esbuild": "0.28.1",
       "launch-editor>shell-quote": "1.11.0",
-      "minimatch>brace-expansion": "5.0.6",
-      "solid-js": "1.9.21",
+      "minimatch>brace-expansion": "5.0.11",
       "storybook>esbuild": "0.28.1",
-      "storybook>ws": "8.20.1",
+      "storybook>ws": "8.23.4",
       "unplugin>picomatch": "4.0.4",
       "vitest>picomatch": "4.0.4"
     },
