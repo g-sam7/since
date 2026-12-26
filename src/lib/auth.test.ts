@@ -1,8 +1,18 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type * as authModule from './auth'
+import { auth, getAllowedSession } from './auth'
 
 const ORIGIN = 'http://localhost:3000'
+
+// Set before `./auth` is imported, which reads them.
+vi.hoisted(() => {
+  vi.stubEnv('DATABASE_URL', 'postgresql://localhost:5432/test')
+  vi.stubEnv('BETTER_AUTH_SECRET', 'a-test-secret-of-at-least-32-characters')
+  vi.stubEnv('BETTER_AUTH_URL', 'http://localhost:3000')
+  vi.stubEnv('GOOGLE_CLIENT_ID', 'client-id')
+  vi.stubEnv('GOOGLE_CLIENT_SECRET', 'client-secret')
+  vi.stubEnv('ALLOWED_EMAILS', 'sam@example.com')
+})
 
 type Row = Record<string, unknown>
 
@@ -20,9 +30,6 @@ vi.mock('better-auth/adapters/drizzle', async () => {
 })
 // Sign-up creates a workspace, which needs the real database.
 vi.mock('#/lib/tasks/repository', () => ({ createPersonalWorkspace: vi.fn() }))
-
-let auth: typeof authModule.auth
-let getAllowedSession: typeof authModule.getAllowedSession
 
 const sam = {
   sub: 'google-sam',
@@ -96,15 +103,8 @@ async function signIn(profile: object, error?: string) {
   }
 }
 
-beforeEach(async () => {
-  vi.stubEnv('DATABASE_URL', 'postgresql://localhost:5432/test')
-  vi.stubEnv('BETTER_AUTH_SECRET', 'a-test-secret-of-at-least-32-characters')
-  vi.stubEnv('BETTER_AUTH_URL', ORIGIN)
-  vi.stubEnv('GOOGLE_CLIENT_ID', 'client-id')
-  vi.stubEnv('GOOGLE_CLIENT_SECRET', 'client-secret')
-  vi.stubEnv('ALLOWED_EMAILS', 'sam@example.com')
+beforeEach(() => {
   for (const table of Object.values(store)) table.length = 0
-  ;({ auth, getAllowedSession } = await import('./auth'))
 })
 
 describe('signing in with Google', () => {
