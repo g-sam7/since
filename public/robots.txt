@@ -1,3 +1,9 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+# Rules match by prefix, so a bare `/app` would also block /apple-touch-icon.png.
+Disallow: /app$
+Disallow: /app/
+Disallow: /app?
+Disallow: /archived
+Disallow: /api/
+Disallow: /_serverFn/
