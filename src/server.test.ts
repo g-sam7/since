@@ -10,6 +10,9 @@ beforeAll(async () => {
   vi.stubEnv('DATABASE_URL', 'postgresql://localhost:5432/test')
   vi.stubEnv('BETTER_AUTH_SECRET', 'a-test-secret-of-at-least-32-characters')
   vi.stubEnv('BETTER_AUTH_URL', ORIGIN)
+  vi.stubEnv('GOOGLE_CLIENT_ID', 'client-id')
+  vi.stubEnv('GOOGLE_CLIENT_SECRET', 'client-secret')
+  vi.stubEnv('ALLOWED_EMAILS', 'sam@example.com')
   server = (await import('#/server')).default
 })
 

@@ -38,7 +38,7 @@ function App() {
     // From `sm`, the clock behind the heading (`--hero-clock`) scales with
     // the window height so the page fits short screens, and the space above
     // the heading and below the tagline derive from it so the clock clears
-    // the header and the buttons by about 1.5rem (the buttons by at least
+    // the header and the button by about 1.5rem (the button by at least
     // 2rem from the tagline). The gaps further down also tighten on short
     // screens. 35rem is roughly the rest of the page's height. The top
     // padding is a floor: on tall screens the content stays centred. Phones
@@ -58,23 +58,13 @@ function App() {
         Time flies. Stay on top of the things that matter. You might be
         surprised just how long it’s been.
       </p>
-      <div className="flex flex-wrap justify-center gap-3">
-        <Button
-          asChild
-          size="lg"
-          className="rounded-full px-5 text-primary-foreground no-underline hover:text-primary-foreground"
-        >
-          <Link to="/sign-up">Get started</Link>
-        </Button>
-        <Button
-          asChild
-          variant="outline"
-          size="lg"
-          className="rounded-full px-5 text-foreground no-underline hover:text-accent-foreground"
-        >
-          <Link to="/sign-in">Sign in</Link>
-        </Button>
-      </div>
+      <Button
+        asChild
+        size="lg"
+        className="rounded-full px-5 text-primary-foreground no-underline hover:text-primary-foreground"
+      >
+        <Link to="/sign-in">Sign in</Link>
+      </Button>
 
       <ol className="mt-[clamp(1.5rem,5svh,3rem)] grid w-full max-w-3xl gap-3 text-left sm:grid-cols-3">
         {STEPS.map(({ icon: Icon, text }) => (

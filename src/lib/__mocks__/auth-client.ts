@@ -6,5 +6,6 @@ import { fn } from 'storybook/test'
 // session with `mocked(authClient.useSession).mockReturnValue(...)`.
 export const authClient = {
   useSession: fn(() => ({ data: null, isPending: false })),
+  signIn: { social: fn(async () => ({ data: null, error: null })) },
   signOut: fn(async () => {}),
 }
