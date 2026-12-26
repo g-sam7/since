@@ -17,6 +17,7 @@ pnpm preview          # Preview the production build
 pnpm test             # Run Vitest
 pnpm lint             # Check with ESLint
 pnpm format           # Check formatting with Prettier
+pnpm typecheck        # Check types with TypeScript
 pnpm check            # Write Prettier changes and apply ESLint fixes
 pnpm db:generate      # Generate Drizzle migrations
 pnpm db:migrate       # Run migrations

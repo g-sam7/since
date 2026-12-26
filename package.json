@@ -2,6 +2,7 @@
   "name": "since",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.32.1",
   "imports": {
     "#/*": "./src/*"
   },
@@ -14,6 +15,7 @@
     "test": "vitest run",
     "lint": "eslint",
     "format": "prettier --check .",
+    "typecheck": "tsc --noEmit",
     "check": "prettier --write . && eslint --fix",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
