@@ -23,7 +23,7 @@ import { Input } from '#/components/utils/Input'
 import { Label } from '#/components/utils/Label'
 import { authClient } from '#/lib/auth-client'
 import { getAuthSession } from '#/lib/auth-session'
-import { userLimitsSchema } from '#/lib/text-limits'
+import { MAX_USER_NAME_LENGTH, userLimitsSchema } from '#/lib/text-limits'
 
 export const Route = createFileRoute('/sign-up')({
   head: () => ({ meta: [{ title: 'Sign up · Since' }] }),
@@ -61,7 +61,7 @@ function SignUp() {
         result = await authClient.signUp.email({
           email,
           password,
-          name: name || email.split('@')[0],
+          name: name || email.split('@')[0].slice(0, MAX_USER_NAME_LENGTH),
         })
       } catch {
         throw new Error('Something went wrong. Please try again.')
