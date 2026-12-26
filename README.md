@@ -55,6 +55,33 @@ To start only the local database service:
 pnpm dev:db
 ```
 
+## Production
+
+The `Dockerfile` builds an image that runs the app as a non-root user on port 3000 (set `PORT` to change it).
+
+```sh
+docker build --build-arg VITE_COMMIT_SHA="$(git rev-parse HEAD)" --tag since .
+```
+
+The image contains no settings. It needs the same variables as `.env.local`, passed in when it starts, and won't start without them. Before starting a new version, run its migrations once with the same image. They only need `DATABASE_URL`:
+
+```sh
+docker run --rm --env DATABASE_URL since node dist/migrate.js
+```
+
+To try the image on your machine, stop `pnpm dev` and start the development database with `pnpm dev:db`. Inside a container, `localhost` is the container itself, so `DATABASE_URL` has to be replaced:
+
+```sh
+docker run --rm --publish 127.0.0.1:3000:3000 --env-file .env.local \
+  --env DATABASE_URL=postgresql://postgres:postgres@host.docker.internal:5432/since since
+```
+
+### What the load balancer or proxy must do
+
+- **Serve HTTPS** and pass requests to the container over HTTP. `BETTER_AUTH_URL` must be the public `https` address.
+- **Limit request bodies to 1 MB** if it can. The app enforces the same limit itself, in `src/production/create-server.ts`.
+- **Be the only way in.** Nothing else should be able to reach the container's port, because the app trusts the `X-Forwarded-*` headers it receives.
+
 ## Tech Stack
 
 - **Framework**: [TanStack Start](https://tanstack.com/start) (React 19 + Vite + Server Functions)

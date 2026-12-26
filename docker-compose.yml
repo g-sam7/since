@@ -1,3 +1,5 @@
+# For local development only: the password is public. Production runs the image
+# built from `Dockerfile`, with its own database.
 services:
   postgres:
     image: postgres:16

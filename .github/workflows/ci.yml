@@ -33,6 +33,52 @@ jobs:
       - run: pnpm exec playwright install --with-deps --only-shell chromium
       - run: pnpm test
 
+  # Builds the production image and checks that it starts. It isn't published.
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: since
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d since"
+          --health-interval 2s
+          --health-retries 15
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/since
+      BETTER_AUTH_SECRET: only-for-this-check-and-not-a-real-secret
+      BETTER_AUTH_URL: http://localhost:3000
+      GOOGLE_CLIENT_ID: client-id
+      GOOGLE_CLIENT_SECRET: client-secret
+      ALLOWED_EMAILS: sam@example.com
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --build-arg VITE_COMMIT_SHA="$GITHUB_SHA" --tag since .
+      - name: Run the migrations
+        run: docker run --rm --network host --env DATABASE_URL since node dist/migrate.js
+      - name: Start the app
+        run: >-
+          docker run --detach --name since --network host
+          --env DATABASE_URL --env BETTER_AUTH_SECRET --env BETTER_AUTH_URL
+          --env GOOGLE_CLIENT_ID --env GOOGLE_CLIENT_SECRET --env ALLOWED_EMAILS
+          since
+      - name: Check that it serves pages and files, and not as root
+        run: |
+          curl --fail --silent --show-error --output /dev/null \
+            --retry 10 --retry-delay 1 --retry-connrefused http://localhost:3000/
+          curl --fail --silent --show-error http://localhost:3000/robots.txt
+          test "$(docker exec since id -u)" != 0
+      - name: Show the app's log
+        if: failure()
+        run: docker logs since
+
   # Separate from `checks` so that a new advisory in a package the pull request
   # didn't touch shows up without blocking the merge.
   audit:

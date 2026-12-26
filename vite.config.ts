@@ -45,6 +45,14 @@ const config = defineConfig({
     tailwindcss(),
     tanstackStart(),
     viteReact(),
+    {
+      name: 'bundle-server-dependencies',
+      // Lets the production image leave out `node_modules`.
+      apply: 'build',
+      config: () => ({
+        environments: { ssr: { resolve: { noExternal: true } } },
+      }),
+    },
   ],
   optimizeDeps: {
     // Only reached through the lazily loaded task form, so Vite would find it
