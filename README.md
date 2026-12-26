@@ -25,7 +25,7 @@ pnpm install
 pnpm dev
 ```
 
-`BETTER_AUTH_URL` is the address the app is served from. It must use `https`, except on `localhost`, and the production server won't start without it.
+`BETTER_AUTH_URL` is the address the app is served from. It must use `https`, except on `localhost`, and the production server won't start without it. Sign-in only works at this exact address, so change it to use `pnpm preview`, which runs on a different port.
 
 If PostgreSQL is already running, start just the app with:
 
