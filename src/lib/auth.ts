@@ -9,11 +9,11 @@ import { env } from '#/env'
 import { createPersonalWorkspace } from '#/lib/tasks/repository'
 import { userLimitsSchema } from '#/lib/text-limits'
 
-/** Rejects a new or changed user with a field over its limit. */
+/** Rejects a new or changed user with an invalid or over-limit field. */
 async function checkUserLimits(user: object) {
   // Partial, because an update only has the fields being changed.
   if (!userLimitsSchema.partial().safeParse(user).success) {
-    throw new APIError('BAD_REQUEST', { message: 'A field is too long' })
+    throw new APIError('BAD_REQUEST', { message: 'Invalid user details' })
   }
 }
 
