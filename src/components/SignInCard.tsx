@@ -12,10 +12,11 @@ import { authClient } from '#/lib/auth-client'
 
 const GENERIC_ERROR = 'Something went wrong. Please try again.'
 
-// Keyed by the `error` code Google or `auth.ts` sends back to the page.
+// Keyed by the `error` code that Google, Better Auth or `auth.ts` sends back.
 const ERROR_MESSAGES = new Map([
   ['access_denied', 'Sign-in was cancelled.'],
   ['not_allowed', 'This Google account doesn’t have access to Since.'],
+  ['account_not_linked', 'This email already belongs to another account.'],
 ])
 
 export type SignInCardProps = {

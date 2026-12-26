@@ -58,6 +58,15 @@ export const NotOnTheList: Story = {
   },
 }
 
+export const EmailAlreadyUsed: Story = {
+  args: { errorCode: 'account_not_linked' },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('alert')).toHaveTextContent(
+      'This email already belongs to another account.',
+    )
+  },
+}
+
 // Anyone can put text in the URL, so the page must never show it.
 export const UnknownError: Story = {
   args: { errorCode: 'call 555-0100 to unlock' },
