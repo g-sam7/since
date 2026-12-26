@@ -17,6 +17,7 @@ pnpm preview          # Preview the production build
 pnpm test             # Run Vitest
 pnpm lint             # Check with ESLint
 pnpm format           # Check formatting with Prettier
+pnpm typecheck        # Check types with TypeScript
 pnpm check            # Write Prettier changes and apply ESLint fixes
 pnpm db:generate      # Generate Drizzle migrations
 pnpm db:migrate       # Run migrations
@@ -58,7 +59,7 @@ No floating dep ranges — pin all versions explicitly, especially @tanstack/\*
 - **State vs Refs**: Prefer `useState` over `useRef` for component state, as refs bypass the React render cycle and can introduce ephemeral behavior that's harder to reason about.
 - **Typing**: Try to avoid generating separate .d.ts files; prefer strict TS types
 - **Error Handling**: Never create parallel `useState` for errors—use TanStack Query's built-in `query.error` and `mutation.error` directly. For multiple mutations sharing error display, combine with `||` (e.g., `mutationA.error || mutationB.error`) and dismiss via `mutation.reset()`. This prevents temporal inconsistency and ensures UI matches actual query state.
-- **Formatting**: Prettier — no semicolons, single quotes, trailing commas (see `prettier.config.js`). ESLint uses `@tanstack/eslint-config` plus `plugin:storybook/recommended`. Run `pnpm check` before committing.
+- **Formatting**: Prettier — no semicolons, single quotes, trailing commas (see `prettier.config.js`). ESLint uses `@tanstack/eslint-config` plus `plugin:storybook/recommended`. Run `pnpm check` and `pnpm typecheck` before committing.
 - **Tailwind**: Use atomic classes; avoid custom CSS when possible
 - **Dates and times**: `date-fns` (with `@date-fns/utc` and `@date-fns/tz`) is the default for all date handling in the frontend and shared domain code. Do not hand-roll date arithmetic or formatting, and do not add other date libraries (dayjs, luxon, moment). Call the library directly; do not write wrappers that only rename or re-export a date-fns function. A helper that adds its own logic around a date-fns call (choosing which date to measure from, advancing a recurrence) is acceptable code.
 - **State Management**: Rely on the React Query cache as the single source of truth; avoid maintaining parallel local copies of query data for conciseness and consistency.

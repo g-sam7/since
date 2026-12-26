@@ -2,6 +2,7 @@
   "name": "since",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.32.1",
   "imports": {
     "#/*": "./src/*"
   },
@@ -14,6 +15,7 @@
     "test": "vitest run",
     "lint": "eslint",
     "format": "prettier --check .",
+    "typecheck": "tsc --noEmit",
     "check": "prettier --write . && eslint --fix",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
@@ -65,7 +67,7 @@
     "@tanstack/eslint-config": "0.4.0",
     "@testing-library/dom": "10.4.1",
     "@testing-library/react": "16.3.2",
-    "@types/node": "22.19.21",
+    "@types/node": "24.19.5",
     "@types/pg": "8.20.0",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",

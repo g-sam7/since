@@ -6,7 +6,7 @@ Track everyday recurring tasks — working out, changing air filters, car mainte
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) (v22.12+)
+- [Node.js](https://nodejs.org/) (v24+)
 - [pnpm](https://pnpm.io/) (`npm install -g pnpm`)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) or another Docker installation with Docker Compose v2
 
