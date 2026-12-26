@@ -62,6 +62,18 @@ describe('taskFormSchema', () => {
     expect(messagesFor({ name: '   ' })).toEqual(['Enter a name'])
   })
 
+  it.each([
+    ['name', 200],
+    ['description', 2000],
+    ['notes', 2000],
+  ] as const)('limits %s to %i characters', (field, max) => {
+    // Whitespace around the text is trimmed, so it doesn't count.
+    expect(messagesFor({ [field]: ` ${'x'.repeat(max)} ` })).toEqual([])
+    expect(messagesFor({ [field]: 'x'.repeat(max + 1) })).toEqual([
+      `Use ${max} characters or fewer`,
+    ])
+  })
+
   it.each(['', '0', '-1', '1.5', '1e2', 'abc', '1000'])(
     'rejects an interval count of %j',
     (intervalCount) => {
