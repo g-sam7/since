@@ -1,11 +1,26 @@
 import { createEnv } from '@t3-oss/env-core'
 import { z } from 'zod'
 
+// Better Auth drops the `Secure` flag from its cookies when the base URL is
+// plain http, so only localhost may use it. It also treats a path as the whole
+// auth route in place of `/api/auth`, which would make every auth request a 404.
+const authBaseUrl = z
+  .union(
+    [
+      z.url({ protocol: /^https$/ }),
+      z.url({ protocol: /^http$/, hostname: /^localhost$/ }),
+    ],
+    { error: 'Must be an https URL, or an http URL on localhost' },
+  )
+  .refine((url) => new URL(url).href === `${new URL(url).origin}/`, {
+    error: 'Must not include a path or query',
+  })
+
 export const env = createEnv({
   server: {
-    SERVER_URL: z.string().url().optional(),
     DATABASE_URL: z.string().min(1),
     BETTER_AUTH_SECRET: z.string().min(32),
+    BETTER_AUTH_URL: authBaseUrl,
   },
 
   /**
@@ -24,9 +39,9 @@ export const env = createEnv({
    */
   runtimeEnv: {
     ...import.meta.env,
-    SERVER_URL: process.env.SERVER_URL,
     DATABASE_URL: process.env.DATABASE_URL,
     BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
+    BETTER_AUTH_URL: process.env.BETTER_AUTH_URL,
   },
 
   /**
