@@ -20,12 +20,28 @@ pnpm install
 # DATABASE_URL=postgresql://postgres:postgres@localhost:5432/since
 # BETTER_AUTH_SECRET=replace-this-with-at-least-32-characters
 # BETTER_AUTH_URL=http://localhost:3000
+# GOOGLE_CLIENT_ID=your-client-id
+# GOOGLE_CLIENT_SECRET=your-client-secret
+# ALLOWED_EMAILS=you@example.com,friend@example.com
 
 # Start PostgreSQL, run migrations, then start Vite
 pnpm dev
 ```
 
 `BETTER_AUTH_URL` is the address the app is served from. It must use `https`, except on `localhost`, and the production server won't start without it. Sign-in only works at this exact address, so change it to use `pnpm preview`, which runs on a different port.
+
+`ALLOWED_EMAILS` lists the Google accounts that can sign in, separated by commas. Restart the app after changing it. Anyone removed loses access on their next request.
+
+### Google sign-in
+
+Signing in needs a Google OAuth client, which is free to create:
+
+1. [Create a Google Cloud project](https://console.cloud.google.com/projectcreate) for local development. Production needs a separate one.
+2. Open the [Google Auth Platform](https://console.developers.google.com/auth/overview), click **Get started**, and choose the **External** audience. No extra scopes or test users are needed.
+3. Under [Clients](https://console.developers.google.com/auth/clients), create a **Web application** client with this authorized redirect URI: `http://localhost:3000/api/auth/callback/google`
+4. Copy the client ID and secret into `.env.local`. Google shows the secret only once.
+
+### Running parts separately
 
 If PostgreSQL is already running, start just the app with:
 
@@ -44,7 +60,7 @@ pnpm dev:db
 - **Framework**: [TanStack Start](https://tanstack.com/start) (React 19 + Vite + Server Functions)
 - **Language**: TypeScript (strict mode)
 - **Database**: PostgreSQL + [Drizzle ORM](https://orm.drizzle.team/)
-- **Auth**: [Better Auth](https://www.better-auth.com/) (email/password, session-based)
+- **Auth**: [Better Auth](https://www.better-auth.com/) (Google sign-in, session-based)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) v4 + [shadcn/ui](https://ui.shadcn.com/)
 - **Testing**: [Vitest](https://vitest.dev/)
 

@@ -39,7 +39,7 @@ No floating dep ranges — pin all versions explicitly, especially @tanstack/\*
 | Framework       | TanStack Start (React 19 + Vite + Server Functions) |
 | Language        | TypeScript strict, ES2022                           |
 | Database        | PostgreSQL + Drizzle ORM                            |
-| Auth            | Better Auth (email/password, session-based)         |
+| Auth            | Better Auth (Google sign-in, session-based)         |
 | Data fetching   | TanStack Query                                      |
 | Routing         | TanStack Router (file-based)                        |
 | Forms           | TanStack Form                                       |

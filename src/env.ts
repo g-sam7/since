@@ -16,11 +16,27 @@ const authBaseUrl = z
     error: 'Must not include a path or query',
   })
 
+// Comma-separated. Lowercased, because Google may return an address in the case
+// its owner typed.
+const emailList = z
+  .string()
+  .transform((list) =>
+    list
+      .split(',')
+      .map((email) => email.trim().toLowerCase())
+      .filter(Boolean),
+  )
+  .pipe(z.array(z.email()).min(1))
+
 export const env = createEnv({
   server: {
     DATABASE_URL: z.string().min(1),
     BETTER_AUTH_SECRET: z.string().min(32),
     BETTER_AUTH_URL: authBaseUrl,
+    GOOGLE_CLIENT_ID: z.string().min(1),
+    GOOGLE_CLIENT_SECRET: z.string().min(1),
+    /** The only people who can sign in. */
+    ALLOWED_EMAILS: emailList,
   },
 
   /**
@@ -42,6 +58,9 @@ export const env = createEnv({
     DATABASE_URL: process.env.DATABASE_URL,
     BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
     BETTER_AUTH_URL: process.env.BETTER_AUTH_URL,
+    GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
+    GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
+    ALLOWED_EMAILS: process.env.ALLOWED_EMAILS,
   },
 
   /**

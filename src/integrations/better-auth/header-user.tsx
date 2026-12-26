@@ -61,6 +61,8 @@ export default function BetterAuthHeader() {
               <img
                 src={session.user.image}
                 alt=""
+                // Google's servers host the photo; don't tell them the page.
+                referrerPolicy="no-referrer"
                 className="size-full object-cover"
               />
             ) : (
