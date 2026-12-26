@@ -12,20 +12,23 @@ beforeEach(() => {
 })
 
 describe('BETTER_AUTH_URL', () => {
-  it.each(['https://since.example', 'http://localhost:3000'])(
-    'accepts %s',
-    async (url) => {
-      vi.stubEnv('BETTER_AUTH_URL', url)
-      const { env } = await import('#/env')
-      expect(env.BETTER_AUTH_URL).toBe(url)
-    },
-  )
+  it.each([
+    'https://since.example',
+    'https://since.example/',
+    'http://localhost:3000',
+  ])('accepts %s', async (url) => {
+    vi.stubEnv('BETTER_AUTH_URL', url)
+    const { env } = await import('#/env')
+    expect(env.BETTER_AUTH_URL).toBe(url)
+  })
 
   it.each([
     ['a missing value', ''],
     ['plain http on a remote host', 'http://since.example'],
     ['a host that only starts with localhost', 'http://localhost.example'],
     ['a URL with no scheme', 'localhost:3000'],
+    ['a URL with a path', 'https://since.example/app'],
+    ['a URL with a query', 'https://since.example?x=1'],
   ])('rejects %s', async (_, url) => {
     vi.stubEnv('BETTER_AUTH_URL', url)
     await expect(import('#/env')).rejects.toThrow(invalidEnv)
