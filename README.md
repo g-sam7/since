@@ -19,10 +19,13 @@ pnpm install
 # Create a .env.local file in the repo root with:
 # DATABASE_URL=postgresql://postgres:postgres@localhost:5432/since
 # BETTER_AUTH_SECRET=replace-this-with-at-least-32-characters
+# BETTER_AUTH_URL=http://localhost:3000
 
 # Start PostgreSQL, run migrations, then start Vite
 pnpm dev
 ```
+
+`BETTER_AUTH_URL` is the address the app is served from. It must use `https`, except on `localhost`, and the production server won't start without it.
 
 If PostgreSQL is already running, start just the app with:
 
