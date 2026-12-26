@@ -23,6 +23,7 @@ import { Input } from '#/components/utils/Input'
 import { Label } from '#/components/utils/Label'
 import { authClient } from '#/lib/auth-client'
 import { getAuthSession } from '#/lib/auth-session'
+import { userLimitsSchema } from '#/lib/text-limits'
 
 export const Route = createFileRoute('/sign-up')({
   head: () => ({ meta: [{ title: 'Sign up · Since' }] }),
@@ -39,8 +40,8 @@ export const Route = createFileRoute('/sign-up')({
 const MIN_PASSWORD_LENGTH = 8
 
 const signUpSchema = z.object({
-  name: z.string(),
-  email: z.email('Enter a valid email'),
+  name: userLimitsSchema.shape.name,
+  email: z.email('Enter a valid email').pipe(userLimitsSchema.shape.email),
   password: z
     .string()
     .min(MIN_PASSWORD_LENGTH, `Use at least ${MIN_PASSWORD_LENGTH} characters`),
