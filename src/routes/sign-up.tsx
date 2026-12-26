@@ -23,6 +23,7 @@ import { Input } from '#/components/utils/Input'
 import { Label } from '#/components/utils/Label'
 import { authClient } from '#/lib/auth-client'
 import { getAuthSession } from '#/lib/auth-session'
+import { MAX_USER_NAME_LENGTH, userLimitsSchema } from '#/lib/text-limits'
 
 export const Route = createFileRoute('/sign-up')({
   head: () => ({ meta: [{ title: 'Sign up · Since' }] }),
@@ -39,8 +40,8 @@ export const Route = createFileRoute('/sign-up')({
 const MIN_PASSWORD_LENGTH = 8
 
 const signUpSchema = z.object({
-  name: z.string(),
-  email: z.email('Enter a valid email'),
+  name: userLimitsSchema.shape.name,
+  email: z.email('Enter a valid email').pipe(userLimitsSchema.shape.email),
   password: z
     .string()
     .min(MIN_PASSWORD_LENGTH, `Use at least ${MIN_PASSWORD_LENGTH} characters`),
@@ -60,7 +61,7 @@ function SignUp() {
         result = await authClient.signUp.email({
           email,
           password,
-          name: name || email.split('@')[0],
+          name: name || email.split('@')[0].slice(0, MAX_USER_NAME_LENGTH),
         })
       } catch {
         throw new Error('Something went wrong. Please try again.')

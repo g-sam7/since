@@ -92,6 +92,40 @@ export const CreateValidationErrors: Story = {
   },
 }
 
+export const CreateTextTooLong: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const fields = [
+      { label: 'Name', max: 200 },
+      { label: 'Description', max: 2000 },
+      { label: 'Notes', max: 2000 },
+    ]
+    const setLength = (label: string, length: number) =>
+      fireEvent.change(canvas.getByLabelText(label), {
+        target: { value: 'x'.repeat(length) },
+      })
+    for (const { label, max } of fields) setLength(label, max + 1)
+    await userEvent.click(canvas.getByRole('button', { name: 'Create task' }))
+
+    for (const { label, max } of fields) {
+      const input = canvas.getByLabelText(label)
+      await waitFor(() => expect(input).toHaveAttribute('aria-invalid', 'true'))
+      await expect(input).toHaveAccessibleDescription(
+        `Use ${max} characters or fewer`,
+      )
+    }
+    await expect(args.onSubmit).not.toHaveBeenCalled()
+
+    // Text at the limit is accepted.
+    for (const { label, max } of fields) setLength(label, max)
+    await waitFor(() =>
+      expect(canvas.queryByText(/characters or fewer/)).toBeNull(),
+    )
+    await userEvent.click(canvas.getByRole('button', { name: 'Create task' }))
+    await waitFor(() => expect(args.onSubmit).toHaveBeenCalledOnce())
+  },
+}
+
 export const CreateFutureDate: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)

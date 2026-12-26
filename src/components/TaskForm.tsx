@@ -140,6 +140,12 @@ export function TaskForm({
               value={field.state.value}
               onBlur={field.handleBlur}
               onChange={(event) => field.handleChange(event.target.value)}
+              aria-invalid={field.state.meta.errors.length > 0}
+              aria-describedby={`${field.name}-error`}
+            />
+            <FieldError
+              id={`${field.name}-error`}
+              errors={field.state.meta.errors}
             />
           </div>
         )}
@@ -155,6 +161,12 @@ export function TaskForm({
               value={field.state.value}
               onBlur={field.handleBlur}
               onChange={(event) => field.handleChange(event.target.value)}
+              aria-invalid={field.state.meta.errors.length > 0}
+              aria-describedby={`${field.name}-error`}
+            />
+            <FieldError
+              id={`${field.name}-error`}
+              errors={field.state.meta.errors}
             />
           </div>
         )}

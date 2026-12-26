@@ -3,6 +3,7 @@ import { isAfter, parseISO, subHours } from 'date-fns'
 import { z } from 'zod'
 
 import type { IntervalUnit } from '#/db/task-schema'
+import { tooLongMessage } from '#/lib/text-limits'
 
 // Validation shared by the task form and the create/update server functions.
 // The schemas take the form's raw string values as input and output what the
@@ -19,6 +20,8 @@ export const INTERVAL_UNITS = [
 ] as const satisfies readonly IntervalUnit[]
 
 export const MAX_INTERVAL_COUNT = 999
+const MAX_NAME_LENGTH = 200
+const MAX_OPTIONAL_TEXT_LENGTH = 2000
 
 // The latest UTC offset in use (UTC+14). A calendar day has already begun
 // somewhere once UTC midnight of that day is at most this many hours away,
@@ -32,10 +35,15 @@ const INTERVAL_COUNT_MESSAGE = `Enter a whole number from 1 to ${MAX_INTERVAL_CO
 const optionalText = z
   .string()
   .trim()
+  .max(MAX_OPTIONAL_TEXT_LENGTH, tooLongMessage(MAX_OPTIONAL_TEXT_LENGTH))
   .transform((value) => value || null)
 
 export const taskFieldsSchema = z.object({
-  name: z.string().trim().min(1, 'Enter a name'),
+  name: z
+    .string()
+    .trim()
+    .min(1, 'Enter a name')
+    .max(MAX_NAME_LENGTH, tooLongMessage(MAX_NAME_LENGTH)),
   description: optionalText,
   notes: optionalText,
   intervalCount: z
