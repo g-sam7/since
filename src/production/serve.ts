@@ -11,5 +11,5 @@ const { default: app } = await import(/* @vite-ignore */ appUrl)
 createServer({
   app,
   clientDir: fileURLToPath(new URL('./client', import.meta.url)),
-  port: Number(process.env.PORT ?? 3000),
+  port: Number(process.env.PORT || 3000),
 })

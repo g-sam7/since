@@ -80,7 +80,7 @@ docker run --rm --publish 127.0.0.1:3000:3000 --env-file .env.local \
 
 - **Serve HTTPS** and pass requests to the container over HTTP. `BETTER_AUTH_URL` must be the public `https` address.
 - **Limit request bodies to 1 MB** if it can. The app enforces the same limit itself, in `src/production/create-server.ts`.
-- **Be the only way in.** Nothing else should be able to reach the container's port.
+- **Be the only way in.** Nothing else should be able to reach the container's port, because the app trusts the `X-Forwarded-*` headers it receives.
 
 ## Tech Stack
 

@@ -15,7 +15,10 @@ type ServerOptions = {
 /** Answers an oversized request with a 413 before the app sees it. */
 const rejectLargeBodies: ServerMiddleware = (request, next) =>
   Number(request.headers.get('content-length')) > MAX_BODY_BYTES
-    ? new Response('Request body too large', { status: 413 })
+    ? new Response('Request body too large', {
+        status: 413,
+        headers: { 'X-Content-Type-Options': 'nosniff' },
+      })
     : next()
 
 function staticFiles(clientDir: string): ServerMiddleware {
@@ -38,6 +41,10 @@ function staticFiles(clientDir: string): ServerMiddleware {
 export function createServer({ app, clientDir, port }: ServerOptions) {
   return serve({
     port,
+    // The load balancer handles HTTPS, so only its headers give the address the
+    // visitor used. Start's CSRF check compares that with `Origin`. This is safe
+    // only while nothing else can reach this port (see README.md).
+    trustProxy: true,
     // Stops a body that doesn't declare its size once it passes the limit.
     maxRequestBodySize: MAX_BODY_BYTES,
     middleware: [rejectLargeBodies, staticFiles(clientDir)],

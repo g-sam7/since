@@ -58,6 +58,14 @@ it('sends everything else to the app', async () => {
   expect(response.headers.get('cache-control')).toBeNull()
 })
 
+// Start's CSRF check compares this address with the `Origin` header.
+it('gives the app the https address the visitor used', async () => {
+  await request('/', { headers: { 'x-forwarded-proto': 'https' } })
+
+  const [received] = app.fetch.mock.calls[0]
+  expect(new URL(received.url).protocol).toBe('https:')
+})
+
 it('accepts a body at the size limit', async () => {
   const response = await request('/', {
     method: 'POST',
@@ -74,6 +82,7 @@ it('rejects a larger body before it reaches the app', async () => {
   })
 
   expect(response.status).toBe(413)
+  expect(response.headers.get('x-content-type-options')).toBe('nosniff')
   expect(app.fetch).not.toHaveBeenCalled()
 })
 

@@ -1,6 +1,6 @@
 # Secrets. They are passed in when the container starts.
-.env*
-*.local
+**/.env*
+**/*.local
 
 # Not needed for the build.
 .git

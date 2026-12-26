@@ -1,6 +1,8 @@
 # The production image. See "Production" in README.md for how to run it.
 
-FROM node:24.24.0-slim AS build
+FROM node:24.24.0-slim AS base
+
+FROM base AS build
 WORKDIR /app
 RUN corepack enable
 COPY package.json pnpm-lock.yaml ./
@@ -10,7 +12,7 @@ COPY . .
 ARG VITE_COMMIT_SHA
 RUN pnpm build
 
-FROM node:24.24.0-slim
+FROM base
 WORKDIR /app
 ENV NODE_ENV=production
 # `package.json` marks the files as ES modules. There is no `node_modules`,
