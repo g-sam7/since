@@ -48,6 +48,7 @@ No floating dep ranges — pin all versions explicitly, especially @tanstack/\*
 | Env vars        | T3Env (`@t3-oss/env-core`) + Zod                    |
 | Testing         | Vitest + Storybook playtests                        |
 | Package manager | pnpm                                                |
+| Production      | Docker image, served by srvx (`src/production/`)    |
 
 ---
 

@@ -1,0 +1,16 @@
+# Secrets. They are passed in when the container starts.
+.env*
+*.local
+
+# Not needed for the build.
+.git
+.github
+.claude
+.tanstack
+.vscode
+CLAUDE-SECURITY-*
+coverage
+dist
+docker-compose.yml
+node_modules
+storybook-static
